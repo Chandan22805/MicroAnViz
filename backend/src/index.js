@@ -52,7 +52,7 @@ app.use((err, _req, res, _next) => {
 const start = async () => {
   try {
     await initializeSchema();
-    app.listen(PORT, () => {
+    app.listen(PORT, '0.0.0.0',() => {
       console.log(`🚀 Server running on http://localhost:${PORT}`);
       console.log(`📊 Neo4j: ${process.env.NEO4J_URI || 'bolt://localhost:7687'}`);
     });
